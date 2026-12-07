@@ -38,6 +38,7 @@ func (s *Server) handleCompletions(w http.ResponseWriter, r *http.Request) {
 
 	if strings.TrimSpace(req.Prompt) == "" {
 		writeError(w, http.StatusBadRequest, "invalid_request_error", "prompt must not be empty")
+		return
 	}
 
 	if req.Model == "" {
@@ -47,5 +48,35 @@ func (s *Server) handleCompletions(w http.ResponseWriter, r *http.Request) {
 		req.MaxTokens = 16
 	}
 
-	resp := CompletionResponse{}
+	resp := CompletionResponse{
+		ID:			fmt.Sprintf("cmpl-%d", time.Now().UnixNano()), 
+		Object: 	"text_completion",
+		Created: 	time.Now().Unix(),
+		Model:		req.Model,
+		Choices:	[]CompletionChoice{
+			{
+				index:			0,
+				Text:			"echo: " + req.Prompt,
+				FinishReason: 	"stop",
+			},
+		},
+		Usage: Usage{},
+	}
+
+	writeJSON(w, http.StatusOK, resp)
+}
+
+func writeJSON(w http.ResponseWriter, status int, v any) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(v)
+}
+
+func writeError(w http.ResponseWriter, status int, errType, msg string) {
+	writeJSON(w, status, ErrorResponse{
+		Error: ErrorDetail{
+			Message: msg,
+			Type:	errType,
+		},
+	})
 }

@@ -3,7 +3,7 @@ package server
 type CompletionRequest struct {
 	Model		string	`json:"model"`
 	Prompt		string	`json:"prompt"`
-	Maxtokens 	int		`json:"max_tokens"`
+	MaxTokens 	int		`json:"max_tokens"`
 }
 
 type CompletionResponse struct {
@@ -16,9 +16,15 @@ type CompletionResponse struct {
 }
 
 type CompletionChoice struct {
-	Index			int			`json:"index"`
+	Index			int			`json:"Index"`
 	Text			string		`json:"text"`
-	FinishReason 	string		`json:"finished_reason"`
+	FinishReason 	string		`json:"finish_reason"`
+}
+
+type Usage struct {
+	PromptTokens     int `json:"prompt_tokens"`
+	CompletionTokens int `json:"completion_tokens"`
+	TotalTokens      int `json:"total_tokens"`
 }
 
 type ErrorResponse struct {
