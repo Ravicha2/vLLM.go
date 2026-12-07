@@ -1,0 +1,31 @@
+package server
+
+type CompletionRequest struct {
+	Model		string	`json:"model"`
+	Prompt		string	`json:"prompt"`
+	Maxtokens 	int		`json:"max_tokens"`
+}
+
+type CompletionResponse struct {
+	ID			string				`json:"id"`
+	Object		string				`json:"object"`
+	Created		int64				`json:"created"`
+	Model		string				`json:"model"`
+	Choices		[]CompletionChoice	`json:"choices"`
+	Usage		Usage				`json:"usage"`
+}
+
+type CompletionChoice struct {
+	Index			int			`json:"index"`
+	Text			string		`json:"text"`
+	FinishReason 	string		`json:"finished_reason"`
+}
+
+type ErrorResponse struct {
+	Error ErrorDetail `json:"error"`
+}
+
+type ErrorDetail struct {
+	Message 		string		`json:"message"`
+	Type			string		`json:"type"`
+}
