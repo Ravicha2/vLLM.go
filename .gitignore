@@ -1,0 +1,19 @@
+# Go binaries & build artifacts
+/bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.html
+
+# Downloaded optional tiny model weights (Slice 9)
+/weights/
+*.bin
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
