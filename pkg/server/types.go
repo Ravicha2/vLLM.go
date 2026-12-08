@@ -16,7 +16,7 @@ type CompletionResponse struct {
 }
 
 type CompletionChoice struct {
-	Index        int    `json:"Index"`
+	Index        int    `json:"index"`
 	Text         string `json:"text"`
 	FinishReason string `json:"finish_reason"`
 }

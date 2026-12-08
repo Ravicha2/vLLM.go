@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-func testHealth(t *testing.T) {
+func TestHealth(t *testing.T) {
 	srv := New()
 
 	req := httptest.NewRequest(http.MethodGet, "/health", nil)
