@@ -6,10 +6,10 @@ import (
 )
 
 type Tokenizer interface {
-	Encode(text string) []int
-	Decode(ids []int) string
+	Encode(text string) ([]int, error)
+	Decode(ids []int) (string, error)
 	VocabSize() int
-	BOSTokenID() // return -1 if no BOS token
+	BOSTokenID() int // return -1 if no BOS token
 	EOSTokenID() int
 	Close() error
 }
@@ -63,10 +63,10 @@ func NewSimpleTokenizer() *SimpleTokenizer {
 func (t *SimpleTokenizer) VocabSize() int { return len(t.idToToken) }
 func (t *SimpleTokenizer) BOSTokenID() int { return -1 }
 func (t *SimpleTokenizer) EOSTokenID() int { return t.eosID }
-func (t *SimpleTokenizer) Close() int { return nil }
+func (t *SimpleTokenizer) Close() error { return nil }
 
 func (t *SimpleTokenizer) Encode(text string) ([]int, error) {
-	if text = "" {
+	if text == "" {
 		return []int{}, nil
 	}
 	var ids []int
