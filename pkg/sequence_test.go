@@ -7,7 +7,7 @@ func TestSequenceLifeCycle(t *testing.T) {
 	seq := New("seq-1", prompt, SamplingParams{MaxTokens: 5})
 
 	prompt[0] = 999
-	if seq.promptTokens[0] != 2 {
+	if seq.PromptTokens[0] != 2 {
 		t.Fatalf("expected defensive copy, got %d", seq.PromptTokens[0])
 	}
 
@@ -27,5 +27,7 @@ func TestSequenceLifeCycle(t *testing.T) {
 	}
 
 	seq.Finish(FinishLength)
-	if !seq.IsFinished() || seq.FinishReason != FinishLength
+	if !seq.IsFinished() || seq.FinishReason != FinishLength {
+		t.Fatalf("expected finished with reason length, got state=%v reason=%q", seq.State, seq.FinishReason)
+	}
 }

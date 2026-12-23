@@ -38,7 +38,7 @@ type Sequence struct {
 
 func New(id string, promptTokens []int, params SamplingParams) *Sequence {
 	promptCopy := append([]int(nil), promptTokens...)
-	params.Stop := append([]string(nil), params.Stop...)
+	params.Stop = append([]string(nil), params.Stop...)
 
 	return &Sequence{
 		ID:					id,
